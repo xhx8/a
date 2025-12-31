@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小黑巷 - 导航</title>
+    <style>
+        body { background: #000; color: #f39c12; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .loading-box { text-align: center; border: 1px solid #333; padding: 30px; border-radius: 15px; }
+    </style>
+</head>
+<body>
+    <div class="loading-box">
+        <div style="font-size: 14px;">安全接入 4Everland 节点中...</div>
+    </div>
+
+    <script>
+        // 这是您的核心数据指针
+        const cid = "bafybeihoj7nlxokqjpdgucooansbbjn7nnn46us6zo5vtw2bv3siipddea";
+
+        // 线路①：4Everland (秒开专线)
+        const line1 = "https://myweb3-7-sqfx.ipfs.4everland.app/";
+        
+        // 线路②：Dweb 镜像
+        const line2 = "https://" + cid + ".ipfs.dweb.link/";
+
+        // 立即执行主线跳转
+        window.location.href = line1;
+
+        // 如果主线 3 秒没进去，尝试备用线路
+        setTimeout(() => { window.location.href = line2; }, 3000);
+    </script>
+</body>
+</html>
